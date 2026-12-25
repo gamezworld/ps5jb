@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b18" />
+    <title>S!gn 0f !0V3 — Payloads</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <div class="brand-row">
+          <img class="project-logo" src="../project-logo.png" alt="S!gn 0f !0V3" />
+          <div class="brand-copy">
+            <h1>S!gn 0f !0V3</h1>
+            <p class="creators">by <strong>Games_World (Hosur)</strong></p>
+            <p class="jb-version">PS5 Jailbreak Version (14.00~14.42)</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="console" aria-label="Payload menu">
+        <div class="console-header">
+          <div class="console-heading">
+            <span class="console-icon" aria-hidden="true">&gt;_</span>
+            <h2>Payloads</h2>
+          </div>
+          <a class="home-button" href="../index.html">Back to Home</a>
+          <span class="console-status"><span class="status-dot"></span><span>Use after jailbreak</span></span>
+        </div>
+        <div class="log-output home-actions payload-actions">
+          <form id="payload-form" class="payload-form">
+            <div class="payload-field">
+              <label class="payload-label" for="payload-select">Select a payload</label>
+              <select class="payload-select" id="payload-select" name="payload" disabled>
+                <option value="">Loading payloads...</option>
+              </select>
+            </div>
+            <button class="home-button refresh-button" id="refresh-payloads" type="button">Refresh list</button>
+            <button class="home-button send-payload-button" id="send-payload" type="submit" disabled>Send to PS5</button>
+          </form>
+          <p id="payload-status" class="payload-note" role="status" aria-live="polite">Loading available ELF payloads...</p>
+        </div>
+        <div class="console-footer"><span>PAYLOADS</span><span>PS5 Payload Library</span></div>
+      </section>
+    </main>
+    <script>
+      const payloadForm = document.getElementById('payload-form');
+      const payloadSelect = document.getElementById('payload-select');
+      const refreshPayloadsButton = document.getElementById('refresh-payloads');
+      const sendPayloadButton = document.getElementById('send-payload');
+      const payloadStatus = document.getElementById('payload-status');
+      let payloads = [];
+      let launchUrl = '';
+
+      function updateLaunchButton() {
+        const selectedPayload = payloads.find((payload) => payload.filename === payloadSelect.value);
+        launchUrl = '';
+        sendPayloadButton.disabled = true;
+
+        if (!selectedPayload) {
+          payloadStatus.textContent = 'Select an ELF payload to continue.';
+          return;
+        }
+
+        const encodedFilename = encodeURIComponent(selectedPayload.filename);
+        const payloadUrl = window.location.hostname === 'breadjs.github.io'
+          ? `https://raw.githubusercontent.com/BreadJS/elnino/main/ps5-payloads-main/payloads/${encodedFilename}`
+          : new URL(`../ps5-payloads-main/payloads/${encodedFilename}`, window.location.href).href;
+        launchUrl = `http://127.0.0.1:9021/?uri=${encodeURIComponent(payloadUrl)}`;
+        sendPayloadButton.disabled = false;
+        payloadStatus.textContent = `Ready to send ${selectedPayload.name} to the PS5.`;
+      }
+
+      async function loadPayloads() {
+        refreshPayloadsButton.disabled = true;
+        payloadSelect.disabled = true;
+        sendPayloadButton.disabled = true;
+        launchUrl = '';
+        payloadStatus.textContent = 'Refreshing the available payloads...';
+
+        try {
+          if (window.location.protocol === 'file:') {
+            throw new Error('Open this page from the hosted site to load the payload list.');
+          }
+
+          const response = await fetch('../ps5-payloads-main/payloads.json', { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`Could not load the payload list (HTTP ${response.status}).`);
+          }
+
+          const manifest = await response.json();
+          if (!manifest || !Array.isArray(manifest.payloads)) {
+            throw new Error('The payload manifest has an invalid format.');
+          }
+
+          const listedPayloads = manifest.payloads.filter((payload) =>
+            payload &&
+            typeof payload.filename === 'string' &&
+            /^[A-Za-z0-9_.-]+\.elf$/i.test(payload.filename) &&
+            typeof payload.name === 'string'
+          );
+
+          const availablePayloads = await Promise.all(listedPayloads.map(async (payload) => {
+            const path = `../ps5-payloads-main/payloads/${encodeURIComponent(payload.filename)}`;
+            const fileResponse = await fetch(path, { method: 'HEAD', cache: 'no-store' });
+            if (fileResponse.status === 404) {
+              return null;
+            }
+            if (!fileResponse.ok) {
+              throw new Error(`Could not check ${payload.filename} (HTTP ${fileResponse.status}).`);
+            }
+            return payload;
+          }));
+          payloads = availablePayloads.filter((payload) => payload !== null);
+
+          payloadSelect.options.length = 0;
+          payloadSelect.add(new Option('Choose an ELF payload', ''));
+          for (const payload of payloads) {
+            payloadSelect.add(new Option(payload.name, payload.filename));
+          }
+
+          payloadSelect.disabled = payloads.length === 0;
+          if (!payloads.length) {
+            payloadStatus.textContent = 'No available ELF payloads were found.';
+            return;
+          }
+
+          payloadStatus.textContent = `Loaded ${payloads.length} available ELF payloads.`;
+        } catch (error) {
+          payloadSelect.options.length = 0;
+          payloadSelect.add(new Option('Could not load payloads', ''));
+          payloadStatus.textContent = error.message || String(error);
+        } finally {
+          refreshPayloadsButton.disabled = false;
+        }
+      }
+
+      payloadSelect.addEventListener('change', updateLaunchButton);
+      refreshPayloadsButton.addEventListener('click', loadPayloads);
+      payloadForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!launchUrl) {
+          payloadStatus.textContent = 'Select an ELF payload before sending.';
+          return;
+        }
+        payloadStatus.textContent = 'Sending the selected payload to the PS5...';
+        window.location.href = launchUrl;
+      });
+
+      loadPayloads();
+    </script>
+  </body>
+</html>

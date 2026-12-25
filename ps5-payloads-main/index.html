@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS5 - Payloads for Jailbreak Consoles</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0c1728;
+      color: #d8edf7;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 10% 0%, #17425b 0, transparent 55%),
+        linear-gradient(145deg, #0c2035 0%, #10192d 58%, #191b38 100%);
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      content: "";
+    }
+
+    body::before {
+      inset: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 54px,
+        rgba(111, 191, 224, 0.035) 55px,
+        transparent 56px
+      );
+    }
+
+    body::after {
+      right: 3vw;
+      bottom: -0.2em;
+      color: rgba(105, 137, 208, 0.055);
+      content: "PSJ";
+      font: 900 clamp(18rem, 42vw, 36rem)/1 system-ui, sans-serif;
+      letter-spacing: -0.08em;
+      transform: skew(-8deg);
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 82px;
+      box-sizing: border-box;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid rgba(112, 199, 231, 0.22);
+      background: rgba(4, 18, 34, 0.32);
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: #75d9f4;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      letter-spacing: 0.18em;
+      text-shadow: 0 0 14px rgba(84, 207, 244, 0.32);
+    }
+
+    .subtitle {
+      margin: 8px 0 7px;
+      color: #a7cbd9;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    .console-badge {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(116, 216, 244, 0.72);
+      border-radius: 8px;
+      color: #c6f2ff;
+      font-size: 0.75rem;
+      box-shadow: 0 0 12px rgba(75, 194, 230, 0.2),
+        inset 0 0 10px rgba(75, 194, 230, 0.12);
+    }
+
+    .launch-button {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 16px;
+      padding: 12px 18px;
+      border: 1px solid rgba(198, 245, 255, 0.7);
+      border-radius: 10px;
+      background: linear-gradient(110deg, #79e4ff, #82b5ff);
+      color: #081827;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(75, 194, 230, 0.24);
+      transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .launch-button:not(:disabled):hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(75, 194, 230, 0.4);
+    }
+
+    .launch-button:focus-visible,
+    select:focus-visible {
+      outline: 2px solid #a4efff;
+      outline-offset: 3px;
+    }
+
+    .launch-button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
+      width: min(100% - 32px, 560px);
+      margin: auto;
+      padding: 28px;
+      border: 1px solid rgba(117, 197, 226, 0.25);
+      border-radius: 12px;
+      background: rgba(8, 24, 42, 0.82);
+      box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.24),
+        0 0 24px rgba(75, 194, 230, 0.16),
+        inset 0 0 18px rgba(75, 194, 230, 0.04);
+      backdrop-filter: blur(8px);
+    }
+
+    main h2 {
+      margin: 0 0 8px;
+      color: #d4f3ff;
+      font-size: 1.15rem;
+    }
+
+    label {
+      display: block;
+      margin: 24px 0 8px;
+      font-weight: 600;
+    }
+
+    select {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid rgba(115, 195, 224, 0.4);
+      border-radius: 7px;
+      color: inherit;
+      background: #12283d;
+      font: inherit;
+      font-size: 1rem;
+      transition: border-color 150ms ease;
+    }
+
+    select:hover:not(:disabled) {
+      border-color: #79dff8;
+    }
+
+    #status,
+    .hint {
+      color: #a9c6d6;
+      line-height: 1.5;
+    }
+
+    #status {
+      min-height: 1.5em;
+    }
+
+    @media (max-width: 480px) {
+      .site-header {
+        min-height: 82px;
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+      .subtitle {
+        max-width: 75vw;
+        line-height: 1.5;
+      }
+
+      main {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <h1>S!gn 0f !0V3</h1>
+      <p class="subtitle">Payloads by Games_World</p>
+    </div>
+    <span class="console-badge">PSJ</span>
+  </header>
+  <main>
+    <h2>PS5 - Payloads for Jailbreak Consoles</h2>
+    <p class="hint">Choose an ELF payload, then launch it through elfldr on this PS5.</p>
+    <label for="payload">Payload</label>
+    <select id="payload" disabled>
+      <option value="">Loading payloads...</option>
+    </select>
+    <button id="launch" class="launch-button" type="button" disabled>
+      Launch selected payload
+    </button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="hint">Open this website in the PS5 browser before launching. The selected ELF is loaded from its hosted URL.</p>
+  </main>
+  <script>
+    const payloadSelect = document.getElementById("payload");
+    const launchButton = document.getElementById("launch");
+    const status = document.getElementById("status");
+    let launchUrl = "";
+    let elfPayloads = [];
+
+    function updateLaunchButton() {
+      const payload = elfPayloads.find(
+        item => item.filename === payloadSelect.value
+      );
+      launchUrl = "";
+      launchButton.disabled = true;
+
+      if (!payload) {
+        status.textContent = "Select an ELF payload to continue.";
+        return;
+      }
+
+      let payloadUrl;
+      try {
+        payloadUrl = new URL(payload.url);
+      } catch (error) {
+        status.textContent = `Invalid payload URL for ${payload.name}.`;
+        return;
+      }
+      if (payloadUrl.protocol !== "http:" && payloadUrl.protocol !== "https:") {
+        status.textContent = `Unsupported payload URL for ${payload.name}.`;
+        return;
+      }
+
+      launchUrl =
+        `http://127.0.0.1:9021/?uri=${encodeURIComponent(payloadUrl.href)}`;
+      launchButton.disabled = false;
+      status.textContent = `Ready to launch ${payload.name}.`;
+    }
+
+    async function loadPayloads() {
+      if (window.location.protocol === "file:") {
+        status.textContent =
+          "Open the GitHub Pages website or run python server.py; do not open index.html directly.";
+        payloadSelect.options.length = 0;
+        payloadSelect.add(new Option("Open the website URL to load payloads", ""));
+        return;
+      }
+
+      try {
+        const payloadsResponse = await fetch("payloads.json");
+        if (!payloadsResponse.ok) {
+          throw new Error("Could not load payloads.json from this website.");
+        }
+
+        const manifest = await payloadsResponse.json();
+        elfPayloads = (Array.isArray(manifest.payloads) ? manifest.payloads : []).filter(
+          payload => typeof payload.filename === "string" &&
+            payload.filename.toLowerCase().endsWith(".elf")
+        );
+
+        payloadSelect.options.length = 0;
+        payloadSelect.add(new Option("Choose an ELF payload", ""));
+        for (const payload of elfPayloads) {
+          payloadSelect.add(new Option(payload.name, payload.filename));
+        }
+        payloadSelect.disabled = elfPayloads.length === 0;
+        status.textContent = elfPayloads.length
+          ? "Select an ELF payload to prepare its launch."
+          : "No .elf payloads were found in payloads.json.";
+      } catch (error) {
+        status.textContent = error.message;
+        payloadSelect.options.length = 0;
+        payloadSelect.add(new Option("Could not load payloads.json", ""));
+        launchUrl = "";
+        launchButton.disabled = true;
+      }
+    }
+
+    payloadSelect.addEventListener("change", updateLaunchButton);
+
+    launchButton.addEventListener("click", () => {
+      if (launchUrl) {
+        window.location.href = launchUrl;
+      }
+    });
+
+    loadPayloads();
+  </script>
+</body>
+</html>

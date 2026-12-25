@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b18" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>S!gn 0f !0V3 — Home</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <div class="brand-row">
+          <img class="project-logo" src="project-logo.png" alt="S!gn 0f !0V3" />
+          <div class="brand-copy">
+            <h1>S!gn 0f !0V3</h1>
+            <p class="creators">by <strong>Games_World (Hosur)</strong></p>
+            <p class="jb-version">PS5 Jailbreak Version (14.00~14.42)</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="console" aria-label="Home menu">
+        <div class="console-header">
+          <div class="console-heading">
+            <span class="console-icon" aria-hidden="true">&gt;_</span>
+            <h2>Home</h2>
+          </div>
+          <button class="home-button refresh-button" id="refresh-home" type="button">Refresh page</button>
+        </div>
+        <div class="log-output home-actions">
+          <a class="home-card" href="jailbreak.html">
+            <span class="home-card-title">Jailbreak</span>
+            <span class="home-card-description">Open the jailbreak page. The chain starts automatically.</span>
+          </a>
+          <a class="home-card" href="p5-payload/">
+            <span class="home-card-title">Payloads</span>
+            <span class="home-card-description">Open the payload menu after the jailbreak is complete.</span>
+          </a>
+        </div>
+        <div class="console-footer"><span>HOME</span><span>S!gn 0f !0V3</span></div>
+      </section>
+    </main>
+    <script>
+      document.getElementById('refresh-home').addEventListener('click', () => {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>
